@@ -1,0 +1,25 @@
+import { z } from "zod";
+import { PHONE_REGEX } from "../../user/user.validation.js";
+
+export const registerSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(3, "Name must be at least 3 characters long")
+    .max(50, "Name cannot exceed 50 characters"),
+
+  password: z
+    .string()
+    .min(4, "Password must be at least 4 characters")
+    .max(10, "Password cannot exceed 10 characters"),
+
+  phone: z
+    .string()
+    .trim()
+    .regex(
+      PHONE_REGEX,
+      "Invalid phone number. Use E.164 format (e.g. +919876543210).",
+    ),
+});
+
+export type RegisterUserDto = z.infer<typeof registerSchema>;
